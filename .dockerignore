@@ -1,0 +1,19 @@
+# Залежності ставить npm ci всередині образу; локальні (з Windows) не потрібні
+node_modules
+# Збирається в стадії build
+dist
+
+# Репозиторій і секрети
+.git
+.github
+.gitignore
+.env
+.env.*
+
+# Редактор, документація, файли збірки
+.vscode
+docs
+*.md
+Dockerfile
+.dockerignore
+*.log

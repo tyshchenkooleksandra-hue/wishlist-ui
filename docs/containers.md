@@ -76,4 +76,25 @@ PR — лише збірка; main — `sha-<коміт>` і `main`; тег `v*`
 Задача чекає на `lint`, `types` і `build`. Образ — amd64 + arm64 (бонус 3), Trivy-звіт — артефакт `trivy-report` (бонус 2).
 Реліз — [v1.0.0](https://github.com/tyshchenkooleksandra-hue/wishlist-ui/releases/tag/v1.0.0).
 
-<!-- REGISTRY-PROOF -->
+![Пакет wishlist-ui у GHCR: Public, теги latest / 1 / 1.0 / 1.0.0 / sha-babbb02 і main](assets/04-ghcr-package.jpg)
+
+```text
+$ docker logout ghcr.io
+$ docker pull ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0
+Digest: sha256:ceff7c51d6cb9229a8a8a1ca316fc98c8e64da74e9089c93dcd29c7af104a245
+Status: Downloaded newer image for ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0
+ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0
+
+$ docker buildx imagetools inspect ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0
+Name:      ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0
+MediaType: application/vnd.oci.image.index.v1+json
+Manifests:
+  Name:        ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0@sha256:ef9a591a40797a96509034592649e033f49159bb02cb863cff8d1a69ba83c751
+  Platform:    linux/amd64
+  Name:        ghcr.io/tyshchenkooleksandra-hue/wishlist-ui:1.0.0@sha256:7516591b7f9f61d2918af043382090bc7526fe5157d6dae85f4d284a510495ec
+  Platform:    linux/arm64
+```
+
+Trivy (бонус 2): 30 знахідок (HIGH 25, CRITICAL 5) — усі в пакетах Alpine базового образу
+`nginx-unprivileged` (nginx, musl, openssl, curl, libexpat), для всіх уже є виправлені версії —
+їх прибирає оновлення базового образу.
